@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install runtime + test deps
+        # Lean install: only what src/ and tests/ touch. Heavy deps
+        # (jupyter, ipykernel, statsmodels, duckdb data path) belong
+        # in requirements.txt for local notebook work, not CI.
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install \
+            "pandas>=2.2,<4" \
+            "plotly>=5.20,<7" \
+            "duckdb>=1.0,<2" \
+            "pytest>=8" \
+            "ruff>=0.9"
+
+      - name: Ruff lint
+        run: ruff check src/ tests/
+
+      - name: Ruff format check
+        run: ruff format --check src/ tests/
+
+      - name: Pytest
+        run: pytest -q

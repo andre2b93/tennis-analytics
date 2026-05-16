@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tennis analysis control room: ATP men's singles dashboards covering Grand Slam champions, surface specialisation, five-set rankings, and match quality across the Open Era. Source: Jeff Sackmann / Tennis Abstract.">
+<meta name="theme-color" content="#0b0e12">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%274%27%20fill%3D%27%230b0e12%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%276%27%20fill%3D%27%23d8f24a%27/%3E%3C/svg%3E">
+<meta property="og:title" content="Tennis analysis — control room">
+<meta property="og:description" content="ATP men's singles dashboards: Grand Slam champions, surface specialisation, five-set rankings, match quality across the Open Era.">
+<meta property="og:type" content="website">
+<title>Tennis analysis — control room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #0b0e12;
+    --card: #15191f;
+    --card-2: #181d24;
+    --line: #262b33;
+    --fg: #d4d8de;
+    --muted: #8a93a0;
+    --accent: #d8f24a;
+    --accent-soft: rgba(216, 242, 74, 0.18);
+    --hard: #4ea3ff;
+    --clay: #ff8a3d;
+    --grass: #3ddc7a;
+    --gap: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { background: var(--paper); }
+  body {
+    margin: 0;
+    padding: 18px 22px 28px;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, Segoe UI, sans-serif;
+    color: var(--fg);
+    font-size: 13.5px;
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      linear-gradient(180deg, transparent 0, transparent calc(100% - 1px), rgba(216,242,74,0.06) 100%),
+      linear-gradient(0deg, transparent 0, transparent calc(100% - 1px), rgba(216,242,74,0.06) 100%);
+  }
+  main, header, footer { position: relative; z-index: 1; }
+
+  .page {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* Keyboard focus indicator (a11y). */
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Honour user's reduced-motion preference. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 18px;
+    padding-bottom: 16px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  header h1 {
+    margin: 0;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: 30px;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+  }
+  header h1 .accent { color: var(--accent); font-style: italic; }
+  header .meta {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.6;
+  }
+  header .meta .label { color: var(--accent); margin-right: 6px; }
+  header .sub {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  header .sub .chip {
+    display: inline-block;
+    padding: 2px 7px;
+    margin-right: 6px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--fg);
+  }
+  header .sub .chip.hard { color: var(--hard); border-color: rgba(78,163,255,0.4); }
+  header .sub .chip.clay { color: var(--clay); border-color: rgba(255,138,61,0.4); }
+  header .sub .chip.grass { color: var(--grass); border-color: rgba(61,220,122,0.4); }
+
+  main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--gap);
+  }
+
+  a.card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 22px 22px 20px;
+    position: relative;
+    text-decoration: none;
+    color: var(--fg);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  a.card::before {
+    content: '';
+    position: absolute;
+    top: 10px; left: 10px;
+    width: 4px; height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--accent-soft);
+  }
+  a.card:hover {
+    border-color: var(--accent);
+    background: var(--card-2);
+  }
+  a.card .num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    display: block;
+    margin-left: 14px;
+    margin-bottom: 8px;
+  }
+  a.card h2 {
+    margin: 0 0 8px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: 19px;
+    letter-spacing: -0.005em;
+    color: var(--fg);
+  }
+  a.card h2 .accent { color: var(--accent); font-style: italic; }
+  a.card p {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  a.card .tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+  }
+  a.card .tags .tag {
+    padding: 1px 6px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  a.card .tags .tag.hard { color: var(--hard); border-color: rgba(78,163,255,0.4); }
+  a.card .tags .tag.clay { color: var(--clay); border-color: rgba(255,138,61,0.4); }
+  a.card .tags .tag.grass { color: var(--grass); border-color: rgba(61,220,122,0.4); }
+  a.card .arrow {
+    position: absolute;
+    bottom: 18px;
+    right: 22px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--muted);
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+  a.card:hover .arrow {
+    color: var(--accent);
+    transform: translateX(2px);
+  }
+
+  footer {
+    margin-top: 26px;
+    padding: 16px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer p { margin: 0 0 8px; }
+  footer p:last-child { margin-bottom: 0; }
+  footer strong { color: var(--fg); font-weight: 600; }
+  footer .src-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    padding: 1px 6px;
+    border-radius: 2px;
+    margin-right: 6px;
+  }
+  footer a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+  }
+  footer a:hover { text-decoration-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>Tennis <span class="accent">analysis</span></h1>
+  <div class="meta">
+    <div><span class="label">SCOPE</span>1968–2026 · tour-level singles</div>
+    <div><span class="label">SOURCE</span>Sackmann / Tennis Abstract</div>
+    <div><span class="label">LICENSE</span>CC-BY-NC-SA 4.0</div>
+  </div>
+  <div class="sub">
+    <span class="chip">Open Era</span>
+    <span class="chip">G · M · A · F</span>
+    <span class="chip hard">Hard</span>
+    <span class="chip clay">Clay</span>
+    <span class="chip grass">Grass</span>
+  </div>
+</header>
+
+<main>
+  <a class="card" href="atp_overview.html">
+    <span class="num">01 · CONTROL ROOM</span>
+    <h2>ATP <span class="accent">overview</span></h2>
+    <p>High-level tour statistics: Grand Slam champions, ATP titles, time series, and Open Era top 20 across tabs.</p>
+    <div class="tags">
+      <span class="tag">Open Era</span>
+      <span class="tag">4 tabs</span>
+    </div>
+    <span class="arrow">→</span>
+  </a>
+
+  <a class="card" href="v2_surface_specialization_era.html">
+    <span class="num">02 · ERA STUDY</span>
+    <h2>Surface <span class="accent">specialisation</span> across eras</h2>
+    <p>Specialisation index by player-year, 1968–2024. Quantifies how surface dominance has evolved — the homogenisation narrative, revisited.</p>
+    <div class="tags">
+      <span class="tag hard">Hard</span>
+      <span class="tag clay">Clay</span>
+      <span class="tag grass">Grass</span>
+    </div>
+    <span class="arrow">→</span>
+  </a>
+
+  <a class="card" href="v1_surface_specialists.html">
+    <span class="num">03 · PLAYER STUDY</span>
+    <h2>Surface <span class="accent">specialists</span></h2>
+    <p>Per-surface win rates and specialisation scores for the top 30 active players (2020–2024).</p>
+    <div class="tags">
+      <span class="tag hard">Hard</span>
+      <span class="tag clay">Clay</span>
+      <span class="tag grass">Grass</span>
+    </div>
+    <span class="arrow">→</span>
+  </a>
+
+  <a class="card" href="05_five_set_rankings_losses.html">
+    <span class="num">04 · FIVE-SET STUDY</span>
+    <h2>Five-set Grand Slam <span class="accent">matches</span> &amp; games&#8209;when&#8209;losing</h2>
+    <p>Five-set Grand Slam match counts and surface breakdown for the top 40 players, plus scatter analysis of winner ranking vs. games extracted by the loser — and top 20 by median games won in defeat.</p>
+    <div class="tags">
+      <span class="tag">Slams only</span>
+      <span class="tag">4 figures</span>
+      <span class="tag hard">Hard</span>
+      <span class="tag clay">Clay</span>
+      <span class="tag grass">Grass</span>
+    </div>
+    <span class="arrow">→</span>
+  </a>
+
+  <a class="card" href="06_grand_slam_five_set_top25.html">
+    <span class="num">05 · FIVE-SET BOARD</span>
+    <h2>Grand Slam <span class="accent">five-set</span> top 25</h2>
+    <p>Six top-25 rankings of five-set Grand Slam matches (1968–2026): totals, wins and losses by surface, wins and losses by slam, and five-set win rate (n ≥ 15).</p>
+    <div class="tags">
+      <span class="tag">Slams only</span>
+      <span class="tag">6 figures</span>
+      <span class="tag hard">Hard</span>
+      <span class="tag clay">Clay</span>
+      <span class="tag grass">Grass</span>
+    </div>
+    <span class="arrow">→</span>
+  </a>
+
+  <a class="card" href="07_match_quality_rankings.html">
+    <span class="num">06 · MATCH QUALITY</span>
+    <h2>Match quality — <span class="accent">dominant</span> wins &amp; <span class="accent">combative</span> losses</h2>
+    <p>Top 25 by average games conceded per win (most dominant) and by average opponent games per loss (most combative). Dropdown switches level (tour-level / Grand Slam) and surface.</p>
+    <div class="tags">
+      <span class="tag">Open Era</span>
+      <span class="tag">2 figures</span>
+      <span class="tag">level × surface</span>
+      <span class="tag hard">Hard</span>
+      <span class="tag clay">Clay</span>
+      <span class="tag grass">Grass</span>
+    </div>
+    <span class="arrow">→</span>
+  </a>
+</main>
+
+<footer>
+  <p><span class="src-tag">SRC</span><strong>Jeff Sackmann / Tennis Abstract</strong> — ATP tour-level matches 1968–2026 (CC-BY-NC-SA 4.0). Davis Cup, Challengers and Futures excluded.</p>
+  <p><span class="src-tag">REPO</span><a href="https://github.com/andre2b93/tennis-analysis">github.com/andre2b93/tennis-analysis</a> — static dashboards published via GitHub Pages. Non-commercial use only.</p>
+</footer>
+</div>
+</body>
+</html>
