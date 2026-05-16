@@ -17,6 +17,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+from i18n import inject_i18n
 from viz import build_index_html
 
 
@@ -27,6 +28,7 @@ def main(argv: list[str]) -> int:
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     html = build_index_html()
+    html = inject_i18n(html, "index")
     out_path.write_text(html, encoding="utf-8")
     print(f"wrote {out_path} ({len(html):,} bytes, {len(html.splitlines()):,} lines)")
     return 0

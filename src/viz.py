@@ -357,7 +357,7 @@ DASHBOARDS: tuple[Dashboard, ...] = (
 )
 
 
-def _render_card(d: Dashboard) -> str:
+def _render_card(d: Dashboard, card_index: int) -> str:
     tag_spans = "".join(
         (
             f'      <span class="tag {cls}">{label}</span>\n'
@@ -369,8 +369,8 @@ def _render_card(d: Dashboard) -> str:
     return (
         f'  <a class="card" href="{d.href}">\n'
         f'    <span class="num">{d.num_label}</span>\n'
-        f"    <h2>{d.title_html}</h2>\n"
-        f"    <p>{d.description}</p>\n"
+        f'    <h2 data-i18n-html="card-title-{card_index}">{d.title_html}</h2>\n'
+        f'    <p data-i18n="card-desc-{card_index}">{d.description}</p>\n'
         f'    <div class="tags">\n'
         f"{tag_spans}"
         f"    </div>\n"
@@ -611,7 +611,7 @@ def build_index_html(
     per-card data comes from ``dashboards``. Adding a 6th dashboard means
     appending one :class:`Dashboard` to :data:`DASHBOARDS` — no HTML edit.
     """
-    cards = "\n\n".join(_render_card(d) for d in dashboards)
+    cards = "\n\n".join(_render_card(d, i + 1) for i, d in enumerate(dashboards))
     return (
         "<!doctype html>\n"
         '<html lang="en">\n'
@@ -651,7 +651,7 @@ def build_index_html(
         f"{cards}\n"
         "</main>\n\n"
         "<footer>\n"
-        '  <p><span class="src-tag">SRC</span><strong>Jeff Sackmann / Tennis Abstract</strong> — ATP tour-level matches 1968–2026 (CC-BY-NC-SA 4.0). Davis Cup, Challengers and Futures excluded.</p>\n'
+        '  <p data-i18n-html="footer-1"><span class="src-tag">SRC</span><strong>Jeff Sackmann / Tennis Abstract</strong> — ATP tour-level matches 1968–2026 (CC-BY-NC-SA 4.0). Davis Cup, Challengers and Futures excluded.</p>\n'
         f'  <p><span class="src-tag">REPO</span><a href="{repo_url}">{repo_url.removeprefix("https://")}</a> — static dashboards published via GitHub Pages. Non-commercial use only.</p>\n'
         "</footer>\n"
         "</div>\n"

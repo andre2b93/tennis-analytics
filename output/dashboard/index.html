@@ -232,13 +232,32 @@
   }
   footer a:hover { text-decoration-color: var(--accent); }
 </style>
+
+<style>
+#lang-toggle {
+    background: #4ea3ff;
+    color: #0a0e17;
+    border: none;
+    padding: 6px 18px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 20px;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.15s;
+    float: right;
+    margin-top: -2px;
+}
+#lang-toggle:hover { background: #76bcff; }
+</style>
 </head>
 <body>
 <div class="page">
 <header>
   <h1>Tennis <span class="accent">analysis</span></h1>
   <div class="meta">
-    <div><span class="label">SCOPE</span>1968–2026 · tour-level singles</div>
+    <div><span class="label">SCOPE</span><span data-i18n="scope">1968–2026 · tour-level singles</span></div>
     <div><span class="label">SOURCE</span>Sackmann / Tennis Abstract</div>
     <div><span class="label">LICENSE</span>CC-BY-NC-SA 4.0</div>
   </div>
@@ -249,13 +268,14 @@
     <span class="chip clay">Clay</span>
     <span class="chip grass">Grass</span>
   </div>
+<button id="lang-toggle" onclick="toggleLang()" aria-label="Switch language / Changer de langue">🇫🇷 Français</button>
 </header>
 
 <main>
   <a class="card" href="atp_overview.html">
     <span class="num">01 · CONTROL ROOM</span>
-    <h2>ATP <span class="accent">overview</span></h2>
-    <p>High-level tour statistics: Grand Slam champions, ATP titles, time series, and Open Era top 20 across tabs.</p>
+    <h2 data-i18n-html="card-title-1">ATP <span class="accent">overview</span></h2>
+    <p data-i18n="card-desc-1">High-level tour statistics: Grand Slam champions, ATP titles, time series, and Open Era top 20 across tabs.</p>
     <div class="tags">
       <span class="tag">Open Era</span>
       <span class="tag">4 tabs</span>
@@ -265,8 +285,8 @@
 
   <a class="card" href="v2_surface_specialization_era.html">
     <span class="num">02 · ERA STUDY</span>
-    <h2>Surface <span class="accent">specialisation</span> across eras</h2>
-    <p>Specialisation index by player-year, 1968–2024. Quantifies how surface dominance has evolved — the homogenisation narrative, revisited.</p>
+    <h2 data-i18n-html="card-title-2">Surface <span class="accent">specialisation</span> across eras</h2>
+    <p data-i18n="card-desc-2">Specialisation index by player-year, 1968–2024. Quantifies how surface dominance has evolved — the homogenisation narrative, revisited.</p>
     <div class="tags">
       <span class="tag hard">Hard</span>
       <span class="tag clay">Clay</span>
@@ -277,8 +297,8 @@
 
   <a class="card" href="v1_surface_specialists.html">
     <span class="num">03 · PLAYER STUDY</span>
-    <h2>Surface <span class="accent">specialists</span></h2>
-    <p>Per-surface win rates and specialisation scores for the top 30 active players (2020–2024).</p>
+    <h2 data-i18n-html="card-title-3">Surface <span class="accent">specialists</span></h2>
+    <p data-i18n="card-desc-3">Per-surface win rates and specialisation scores for the top 30 active players (2020–2024).</p>
     <div class="tags">
       <span class="tag hard">Hard</span>
       <span class="tag clay">Clay</span>
@@ -289,8 +309,8 @@
 
   <a class="card" href="05_five_set_rankings_losses.html">
     <span class="num">04 · FIVE-SET STUDY</span>
-    <h2>Five-set Grand Slam <span class="accent">matches</span> &amp; games&#8209;when&#8209;losing</h2>
-    <p>Five-set Grand Slam match counts and surface breakdown for the top 40 players, plus scatter analysis of winner ranking vs. games extracted by the loser — and top 20 by median games won in defeat.</p>
+    <h2 data-i18n-html="card-title-4">Five-set Grand Slam <span class="accent">matches</span> &amp; games&#8209;when&#8209;losing</h2>
+    <p data-i18n="card-desc-4">Five-set Grand Slam match counts and surface breakdown for the top 40 players, plus scatter analysis of winner ranking vs. games extracted by the loser — and top 20 by median games won in defeat.</p>
     <div class="tags">
       <span class="tag">Slams only</span>
       <span class="tag">4 figures</span>
@@ -303,8 +323,8 @@
 
   <a class="card" href="06_grand_slam_five_set_top25.html">
     <span class="num">05 · FIVE-SET BOARD</span>
-    <h2>Grand Slam <span class="accent">five-set</span> top 25</h2>
-    <p>Six top-25 rankings of five-set Grand Slam matches (1968–2026): totals, wins and losses by surface, wins and losses by slam, and five-set win rate (n ≥ 15).</p>
+    <h2 data-i18n-html="card-title-5">Grand Slam <span class="accent">five-set</span> top 25</h2>
+    <p data-i18n="card-desc-5">Six top-25 rankings of five-set Grand Slam matches (1968–2026): totals, wins and losses by surface, wins and losses by slam, and five-set win rate (n ≥ 15).</p>
     <div class="tags">
       <span class="tag">Slams only</span>
       <span class="tag">6 figures</span>
@@ -317,8 +337,8 @@
 
   <a class="card" href="07_match_quality_rankings.html">
     <span class="num">06 · MATCH QUALITY</span>
-    <h2>Match quality — <span class="accent">dominant</span> wins &amp; <span class="accent">combative</span> losses</h2>
-    <p>Top 25 by average games conceded per win (most dominant) and by average opponent games per loss (most combative). Dropdown switches level (tour-level / Grand Slam) and surface.</p>
+    <h2 data-i18n-html="card-title-6">Match quality — <span class="accent">dominant</span> wins &amp; <span class="accent">combative</span> losses</h2>
+    <p data-i18n="card-desc-6">Top 25 by average games conceded per win (most dominant) and by average opponent games per loss (most combative). Dropdown switches level (tour-level / Grand Slam) and surface.</p>
     <div class="tags">
       <span class="tag">Open Era</span>
       <span class="tag">2 figures</span>
@@ -332,9 +352,63 @@
 </main>
 
 <footer>
-  <p><span class="src-tag">SRC</span><strong>Jeff Sackmann / Tennis Abstract</strong> — ATP tour-level matches 1968–2026 (CC-BY-NC-SA 4.0). Davis Cup, Challengers and Futures excluded.</p>
+  <p data-i18n-html="footer-1"><span class="src-tag">SRC</span><strong>Jeff Sackmann / Tennis Abstract</strong> — ATP tour-level matches 1968–2026 (CC-BY-NC-SA 4.0). Davis Cup, Challengers and Futures excluded.</p>
   <p><span class="src-tag">REPO</span><a href="https://github.com/andre2b93/tennis-analysis">github.com/andre2b93/tennis-analysis</a> — static dashboards published via GitHub Pages. Non-commercial use only.</p>
 </footer>
 </div>
+
+<script>
+const I18N = {"en": {"toggle_label": "🇫🇷 Français", "tabs": [], "charts": {}, "static": {"scope": "1968–2026 · tour-level singles", "card-title-1": "ATP <span class=\"accent\">overview</span>", "card-title-2": "Surface <span class=\"accent\">specialisation</span> across eras", "card-title-3": "Surface <span class=\"accent\">specialists</span>", "card-title-4": "Five-set Grand Slam <span class=\"accent\">matches</span> &amp; games&#8209;when&#8209;losing", "card-title-5": "Grand Slam <span class=\"accent\">five-set</span> top 25", "card-title-6": "Match quality — <span class=\"accent\">dominant</span> wins &amp; <span class=\"accent\">combative</span> losses", "card-desc-1": "High-level tour statistics: Grand Slam champions, ATP titles, time series, and Open Era top 20 across tabs.", "card-desc-2": "Specialisation index by player-year, 1968–2024. Quantifies how surface dominance has evolved — the homogenisation narrative, revisited.", "card-desc-3": "Per-surface win rates and specialisation scores for the top 30 active players (2020–2024).", "card-desc-4": "Five-set Grand Slam match counts and surface breakdown for the top 40 players, plus scatter analysis of winner ranking vs. games extracted by the loser — and top 20 by median games won in defeat.", "card-desc-5": "Six top-25 rankings of five-set Grand Slam matches (1968–2026): totals, wins and losses by surface, wins and losses by slam, and five-set win rate (n ≥ 15).", "card-desc-6": "Top 25 by average games conceded per win (most dominant) and by average opponent games per loss (most combative). Dropdown switches level (tour-level / Grand Slam) and surface.", "footer-1": "<span class=\"src-tag\">SRC</span><strong>Jeff Sackmann / Tennis Abstract</strong> — ATP tour-level matches 1968–2026 (CC-BY-NC-SA 4.0). Davis Cup, Challengers and Futures excluded."}}, "fr": {"toggle_label": "🇬🇧 English", "tabs": [], "charts": {}, "static": {"scope": "1968–2026 · simples messieurs", "card-title-1": "ATP <span class=\"accent\">vue générale</span>", "card-title-2": "Spécialisation de <span class=\"accent\">surface</span> par ère", "card-title-3": "Spécialistes de <span class=\"accent\">surface</span>", "card-title-4": "Matchs Grand Chelem en cinq <span class=\"accent\">sets</span> &amp; jeux&#8209;quand&#8209;perdant", "card-title-5": "Grand Chelem <span class=\"accent\">cinq sets</span> — top 25", "card-title-6": "Qualité des matchs — victoires <span class=\"accent\">dominantes</span> &amp; défaites <span class=\"accent\">combatives</span>", "card-desc-1": "Statistiques générales du circuit : champions Grand Chelem, titres ATP, séries temporelles et top 20 de l’ère Open par onglets.", "card-desc-2": "Indice de spécialisation par saison-joueur, 1968–2024. Quantifie l’évolution de la dominance de surface — le récit de l’homogénéisation, revisité.", "card-desc-3": "Taux de victoire par surface et scores de spécialisation pour les 30 meilleurs joueurs actifs (2020–2024).", "card-desc-4": "Comptages de matchs Grand Chelem en cinq sets et répartition par surface pour les 40 meilleurs joueurs, plus analyse de dispersion classement vainqueur vs jeux gagnés par le perdant — et top 20 par médiane de jeux gagnés en défaite.", "card-desc-5": "Six classements top 25 des matchs Grand Chelem en cinq sets (1968–2026) : totaux, victoires et défaites par surface, par tournoi, et taux de victoire en cinq sets (n ≥ 15).", "card-desc-6": "Top 25 par jeux concédés moyens par victoire (plus dominants) et par jeux adverses moyens par défaite (plus combatifs). Le menu déroulant change le niveau (circuit / Grand Chelem) et la surface.", "footer-1": "<span class=\"src-tag\">SRC</span><strong>Jeff Sackmann / Tennis Abstract</strong> — matchs ATP niveau circuit 1968–2026 (CC-BY-NC-SA 4.0). Coupe Davis, Challengers et Futures exclus."}}};
+let _lang = localStorage.getItem('lang') || 'en';
+
+function applyLang(lang) {
+    const t = I18N[lang];
+
+    document.querySelectorAll('[role="tab"]').forEach((btn, i) => {
+        const node = [...btn.childNodes].find(n => n.nodeType === 3);
+        if (node && t.tabs[i]) node.textContent = t.tabs[i];
+    });
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (t.static[key] != null) el.textContent = t.static[key];
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.dataset.i18nHtml;
+        if (t.static[key] != null) el.innerHTML = t.static[key];
+    });
+
+    Object.entries(t.charts).forEach(([id, ct]) => applyLangToDiv(id, ct));
+
+    document.getElementById('lang-toggle').textContent = t.toggle_label;
+    localStorage.setItem('lang', lang);
+    _lang = lang;
+}
+
+function applyLangToDiv(divId, ct) {
+    if (!ct) return;
+    const div = document.getElementById(divId);
+    if (!div || !div._fullLayout) return;
+    const layout = {};
+    if (ct.title)    layout['title.text']                    = ct.title;
+    if (ct.xaxis)    layout['xaxis.title.text']              = ct.xaxis;
+    if (ct.yaxis)    layout['yaxis.title.text']              = ct.yaxis;
+    if (ct.xaxis2)   layout['xaxis2.title.text']             = ct.xaxis2;
+    if (ct.yaxis2)   layout['yaxis2.title.text']             = ct.yaxis2;
+    if (ct.colorbar) layout['coloraxis.colorbar.title.text'] = ct.colorbar;
+    if (ct.annotations) {
+        ct.annotations.forEach((text, i) => { layout[`annotations[${i}].text`] = text; });
+    }
+    if (Object.keys(layout).length) Plotly.relayout(div, layout);
+    if (ct.traces) Plotly.restyle(div, {name: ct.traces});
+}
+
+function toggleLang() { applyLang(_lang === 'en' ? 'fr' : 'en'); }
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (_lang !== 'en') applyLang(_lang);
+});
+</script>
 </body>
 </html>
